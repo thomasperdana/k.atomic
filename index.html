@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Aggregation of Marginal Gains - Atomic Habits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f0f1e;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b8b8b8;
+            --accent-primary: #7c3aed;
+            --accent-secondary: #a855f7;
+            --accent-tertiary: #c084fc;
+            --highlight: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+            --card-bg: rgba(26, 26, 46, 0.7);
+            --card-border: rgba(124, 58, 237, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--card-border);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            padding: 0 2rem;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Infographic Styles */
+        .infographic {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .infographic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .infographic-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 2rem 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            width: calc(50% - 40px);
+            border: 1px solid var(--card-border);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: 4px solid var(--bg-primary);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 2rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--bg-tertiary);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .comparison-table th {
+            background: var(--bg-tertiary);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        /* Quote Block */
+        .quote {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            font-style: normal;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab.active {
+            color: var(--accent-primary);
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tab.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .video-container {
+                max-width: 100%;
+                margin-bottom: 1.5rem;
+            }
+
+            .video-container iframe {
+                height: 250px;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Elements */
+        .interactive-element {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-element:hover {
+            transform: scale(1.05);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(168, 85, 247, 0.1));
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Formula Display */
+        .formula {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            color: var(--accent-tertiary);
+        }
+
+        /* Step Counter */
+        .step-counter {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border: 2px solid var(--card-border);
+        }
+
+        .step.active .step-number {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+
+        .step-title {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .toggle-label {
+            margin-right: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent-primary);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-chart-line"></i>
+                Atomic Habits
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#marginal-gains">Marginal Gains</a></li>
+                <li><a href="#power-habits">Power of Habits</a></li>
+                <li><a href="#systems-goals">Systems vs Goals</a></li>
+                <li><a href="#identity-habits">Identity Habits</a></li>
+                <li><a href="#key-lessons">Key Lessons</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/bGih9fTh2lk"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="hero-content fade-in">
+            <h1>The Aggregation of Marginal Gains</h1>
+            <p>How tiny improvements, consistently applied, can lead to remarkable results in your personal and professional life</p>
+            <a href="#marginal-gains" class="cta-button">Explore the Concept</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down" style="color: var(--accent-primary); font-size: 1.5rem;"></i>
+        </div>
+    </section>
+
+    <!-- The Aggregation of Marginal Gains Section -->
+    <section id="marginal-gains" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">The Aggregation of Marginal Gains</h2>
+            <p class="section-subtitle">The British cycling team's transformation through 1% improvements in every area</p>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The British Cycling Team Transformation</h3>
+                <p>The British cycling team had endured nearly 100 years of mediocrity until Dave Brailsford was hired as its performance director in 2003. He implemented a strategy called the "aggregation of marginal gains" to improve performance by 1% in every area.</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2003</div>
+                            <h4>Dave Brailsford Hired</h4>
+                            <p>Implemented the "aggregation of marginal gains" strategy to improve every aspect of cycling performance by 1%</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2008</div>
+                            <h4>Beijing Olympics</h4>
+                            <p>British cycling team won 60% of the gold medals available, just five years after Brailsford took over</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2012</div>
+                            <h4>London Olympics & Tour de France</h4>
+                            <p>Set nine Olympic records and seven world records. Bradley Wiggins became the first British cyclist to win the Tour de France</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2007-2017</div>
+                            <h4>Decade of Dominance</h4>
+                            <p>Won 178 world championships, 66 Olympic or Paralympic gold medals, and captured five Tour de France victories</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">178</div>
+                    <div class="stat-label">World Championships</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">66</div>
+                    <div class="stat-label">Olympic/Paralympic Gold Medals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Tour de France Victories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Improvement Focus</div>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The 1% Improvement Formula</h3>
+                <p>Small improvements compound over time to create remarkable results. If you can get 1% better each day for a year, you'll end up 37 times better.</p>
+                
+                <div class="formula">
+                    (1.01)<sup>365</sup> ≈ 37.78
+                </div>
+                
+                <p>Conversely, if you get 1% worse each day for a year, you'll decline to nearly zero:</p>
+                
+                <div class="formula">
+                    (0.99)<sup>365</sup> ≈ 0.03
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="compoundChart"></canvas>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">Examples of Marginal Gains</h3>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4 class="card-title">Equipment Improvements</h4>
+                        <ul>
+                            <li>Redesigning bike seats for comfort and efficiency</li>
+                            <li>Testing different fabrics for optimal performance</li>
+                            <li>Using electrically heated over shorts</li>
+                            <li>Painting the inside of the team truck white to spot dust</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Performance Optimization</h4>
+                        <ul>
+                            <li>Testing different massage gels for recovery</li>
+                            <li>Using biofeedback sensors to monitor performance</li>
+                            <li>Determining the best pillow and mattress for each rider</li>
+                            <li>Optimizing nutrition for each individual</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Power of Small Habits Section -->
+    <section id="power-habits" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">The Power of Small Habits</h2>
+            <p class="section-subtitle">How tiny changes compound over time to create remarkable results</p>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The Plateau of Latent Potential</h3>
+                <p>Progress is often not linear. Breakthrough moments are usually the result of many previous actions, which can take years to build up, requiring patience and persistence.</p>
+                
+                <div class="chart-container">
+                    <canvas id="plateauChart"></canvas>
+                </div>
+                
+                <div class="quote">
+                    "Complaining about not achieving success despite working hard is like expecting an ice cube to melt at 31 degrees, when in fact, the work being done is being stored, and the breakthrough will occur when the critical threshold is reached."
+                    <span class="quote-author">- James Clear</span>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The Compounding Effect of Habits</h3>
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(event, 'positive')">Positive Compounding</button>
+                    <button class="tab" onclick="switchTab(event, 'negative')">Negative Compounding</button>
+                </div>
+                
+                <div id="positive" class="tab-content active">
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <h4 class="card-title">Productivity</h4>
+                            <p>Small productivity improvements compound over time, leading to significant output increases.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Knowledge</h4>
+                            <p>Each book read opens up different ways of thinking, with knowledge building up like compound interest.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Relationships</h4>
+                            <p>Small, positive changes, such as being nicer in each interaction, can result in a network of broad and strong connections over time.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="negative" class="tab-content">
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <h4 class="card-title">Stress</h4>
+                            <p>Small stresses compound over time and can lead to serious health issues.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Negative Thoughts</h4>
+                            <p>Negative thinking patterns compound and can lead to mental health challenges.</p>
+                        </div>
+                        <div class="card">
+                            <h4 class="card-title">Bad Habits</h4>
+                            <p>Small bad habits compound and can have detrimental effects on your life.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The Airplane Analogy</h3>
+                <p>The impact of small changes in habits is similar to the effect of shifting the direction of an airplane by a few degrees, which can lead to a significant change in destination over time.</p>
+                
+                <div class="highlight-box">
+                    <h3>Small Change, Big Impact</h3>
+                    <p>A slight change in daily habits can guide your life to a very different destination. Just as a plane heading off course by a few degrees will land in a completely different city, small habit changes can significantly alter your life path over time.</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="airplaneChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Systems vs Goals Section -->
+    <section id="systems-goals" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Systems vs Goals</h2>
+            <p class="section-subtitle">Why focusing on systems, rather than goals, is more effective for achieving desired outcomes</p>
+
+            <div class="infographic">
+                <h3 class="infographic-title">Goals vs Systems</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Goals</th>
+                                <th>Systems</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>About the results you want to achieve</td>
+                                <td>About the processes that lead to those results</td>
+                            </tr>
+                            <tr>
+                                <td>Set the direction</td>
+                                <td>Make progress</td>
+                            </tr>
+                            <tr>
+                                <td>Can restrict happiness by continually putting it off until the next milestone</td>
+                                <td>Provides satisfaction whenever the system is running</td>
+                            </tr>
+                            <tr>
+                                <td>Create an either-or conflict (success or failure)</td>
+                                <td>Allow for satisfaction in many different forms</td>
+                            </tr>
+                            <tr>
+                                <td>Can lead to a yo-yo effect (motivation lost after achievement)</td>
+                                <td>Encourage continuous playing the game, not just winning</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The Problem with Goal-Setting</h3>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4 class="card-title">Survivorship Bias</h4>
+                        <p>Goal setting suffers from survivorship bias, where we concentrate on the people who end up winning and mistakenly assume that ambitious goals led to their success, while overlooking all of the people who had the same objective but didn't succeed.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Temporary Change</h4>
+                        <p>Achieving a goal is only a momentary change. If you maintain the same habits that led to the problem in the first place, you'll soon be facing the same issue again.</p>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    "You do not rise to the level of your goals, you fall to the level of your systems."
+                    <span class="quote-author">- James Clear</span>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">Building Effective Systems</h3>
+                <p>To improve for good, problems need to be solved at the systems level, not just the results level. Solving problems at the results level only provides temporary solutions.</p>
+                
+                <div class="step-counter">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Identify the Outcome</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Break Down the Process</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Build Daily Habits</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Refine and Improve</div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>System Development</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identity-Based Habits Section -->
+    <section id="identity-habits" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Identity-Based Habits</h2>
+            <p class="section-subtitle">How changing your identity leads to lasting behavior change</p>
+
+            <div class="infographic">
+                <h3 class="infographic-title">Three Levels of Change</h3>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4 class="card-title">Outcomes</h4>
+                        <p>Changing your results: losing weight, publishing a book, winning a championship.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Processes</h4>
+                        <p>Changing your habits and systems: implementing a new workout routine, developing a meditation practice.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Identity</h4>
+                        <p>Changing your beliefs: your self-image, your worldview, your judgments about yourself and others.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The Two-Step Process to Changing Identity</h3>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4 class="card-title">Step 1: Decide the Type of Person You Want to Be</h4>
+                        <p>To decide who you want to be, you need to know what kind of results you want to get, and then work backward from those results to the type of person who could get those results.</p>
+                        <div class="highlight-box">
+                            <h3>Ask Yourself</h3>
+                            <p>Who is the type of person that could get the outcome I want?</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 class="card-title">Step 2: Prove It to Yourself with Small Wins</h4>
+                        <p>Each habit is like a suggestion of who you are, and every action you take is a vote for the type of person you wish to become.</p>
+                        <div class="highlight-box">
+                            <h3>Take Action</h3>
+                            <p>What would a [desired identity] do?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">Identity Feedback Loop</h3>
+                <p>The process of changing habits involves a two-way street where habits shape identity and identity shapes habits, forming a feedback loop.</p>
+                
+                <div class="chart-container">
+                    <canvas id="identityLoopChart"></canvas>
+                </div>
+                
+                <div class="quote">
+                    "True behavior change is identity change. The goal is to become a certain type of person, such as a reader or a runner, rather than just performing a specific action."
+                    <span class="quote-author">- James Clear</span>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">Identity vs Outcome-Based Habits</h3>
+                <div class="toggle-container">
+                    <span class="toggle-label">Outcome-Based:</span>
+                    <div class="toggle-switch" id="habitToggle" onclick="toggleHabitType()">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <span class="toggle-label">Identity-Based:</span>
+                </div>
+                
+                <div id="habitExample">
+                    <div class="card">
+                        <h4 class="card-title">Example: Reading</h4>
+                        <p><strong>Outcome-Based:</strong> "I want to read 20 books this year."</p>
+                        <p><strong>Identity-Based:</strong> "I am a reader."</p>
+                        <p>When you focus on becoming a reader rather than reading a specific number of books, you're more likely to develop a sustainable reading habit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Lessons Section -->
+    <section id="key-lessons" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Key Lessons from Atomic Habits</h2>
+            <p class="section-subtitle">The most important principles for building better habits and breaking bad ones</p>
+
+            <div class="infographic">
+                <h3 class="infographic-title">7 Key Lessons for Personal Transformation</h3>
+                <div class="grid grid-2">
+                    <div class="card interactive-element" onclick="showLessonDetail(1)">
+                        <h4 class="card-title">1. Small Habits Lead to Big Changes</h4>
+                        <p>Making tiny improvements consistently, even just 1% better each day, compounds over time to create remarkable results.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 1%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card interactive-element" onclick="showLessonDetail(2)">
+                        <h4 class="card-title">2. Focus on Systems, Not Just Goals</h4>
+                        <p>Goals set the direction, but systems (the daily processes and habits) are what lead to lasting progress.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card interactive-element" onclick="showLessonDetail(3)">
+                        <h4 class="card-title">3. Habits Shape Your Identity</h4>
+                        <p>True behavior change comes from identity change — becoming the type of person who embodies the habits you want.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card interactive-element" onclick="showLessonDetail(4)">
+                        <h4 class="card-title">4. Patience and Persistence Are Essential</h4>
+                        <p>Habit change is often slow and invisible at first, requiring persistence through a "plateau of latent potential."</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card interactive-element" onclick="showLessonDetail(5)">
+                        <h4 class="card-title">5. Design Your Environment and Habits Thoughtfully</h4>
+                        <p>Habits are a double-edged sword; they can build you up or cut you down. Design your environment to support positive habits.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card interactive-element" onclick="showLessonDetail(6)">
+                        <h4 class="card-title">6. Identity-Based Habits Create Lasting Change</h4>
+                        <p>Instead of saying "I want to lose weight," think "I am a healthy person." This identity shift makes it easier to maintain habits.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card interactive-element" onclick="showLessonDetail(7)">
+                        <h4 class="card-title">7. Small Changes Can Redirect Your Life</h4>
+                        <p>Like a slight change in an airplane's course leading to a very different destination, small habit changes can significantly alter your life path.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infographic">
+                <h3 class="infographic-title">The Atomic Habits Framework</h3>
+                <p>James Clear outlines a four-step model for building better habits: Cue, Craving, Response, and Reward.</p>
+                
+                <div class="chart-container">
+                    <canvas id="habitsFrameworkChart"></canvas>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>How to Build Good Habits</h3>
+                    <ul>
+                        <li><strong>Make it Obvious:</strong> Design your environment to make cues visible</li>
+                        <li><strong>Make it Attractive:</strong> Create a motivation ritual</li>
+                        <li><strong>Make it Easy:</strong> Reduce friction and increase convenience</li>
+                        <li><strong>Make it Satisfying:</strong> Use immediate reinforcement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>&copy; 2023 Atomic Habits. Based on the work of James Clear.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Compound Effect Chart
+            const compoundCtx = document.getElementById('compoundChart').getContext('2d');
+            new Chart(compoundCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Day 1', 'Day 30', 'Day 60', 'Day 90', 'Day 120', 'Day 150', 'Day 180', 'Day 210', 'Day 240', 'Day 270', 'Day 300', 'Day 330', 'Day 365'],
+                    datasets: [{
+                        label: '1% Daily Improvement',
+                        data: [1, 1.35, 1.82, 2.45, 3.30, 4.45, 5.99, 8.07, 10.87, 14.64, 19.72, 26.55, 37.78],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: '1% Daily Decline',
+                        data: [1, 0.74, 0.55, 0.41, 0.30, 0.22, 0.17, 0.12, 0.09, 0.07, 0.05, 0.04, 0.03],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#f5f5f5'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'The Power of 1% Daily Change',
+                            color: '#f5f5f5',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b8b8b8'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b8b8b8'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Plateau of Latent Potential Chart
+            const plateauCtx = document.getElementById('plateauChart').getContext('2d');
+            new Chart(plateauCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8', 'Week 9', 'Week 10', 'Week 11', 'Week 12'],
+                    datasets: [{
+                        label: 'Effort',
+                        data: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+                        borderColor: '#7c3aed',
+                        backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                        tension: 0.1,
+                        fill: true
+                    }, {
+                        label: 'Results',
+                        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 30],
+                        borderColor: '#fbbf24',
+                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#f5f5f5'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'The Plateau of Latent Potential',
+                            color: '#f5f5f5',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b8b8b8'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b8b8b8'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Airplane Analogy Chart
+            const airplaneCtx = document.getElementById('airplaneChart').getContext('2d');
+            new Chart(airplaneCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Start', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 10', 'Year 20'],
+                    datasets: [{
+                        label: 'Original Path',
+                        data: [0, 10, 20, 30, 40, 50, 100, 200],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.1,
+                        fill: false
+                    }, {
+                        label: 'Slightly Adjusted Path',
+                        data: [0, 12, 25, 40, 60, 85, 200, 500],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.1,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#f5f5f5'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Small Changes, Big Impact Over Time',
+                            color: '#f5f5f5',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b8b8b8'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#b8b8b8'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Identity Loop Chart
+            const identityLoopCtx = document.getElementById('identityLoopChart').getContext('2d');
+            new Chart(identityLoopCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Identity', 'Beliefs', 'Actions', 'Habits', 'Results', 'Feedback'],
+                    datasets: [{
+                        label: 'Identity Feedback Loop',
+                        data: [90, 85, 80, 75, 70, 85],
+                        borderColor: '#a855f7',
+                        backgroundColor: 'rgba(168, 85, 247, 0.2)',
+                        pointBackgroundColor: '#a855f7',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#a855f7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#f5f5f5'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Identity Feedback Loop',
+                            color: '#f5f5f5',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            pointLabels: {
+                                color: '#b8b8b8'
+                            },
+                            ticks: {
+                                color: '#b8b8b8',
+                                backdropColor: 'transparent'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Atomic Habits Framework Chart
+            const habitsFrameworkCtx = document.getElementById('habitsFrameworkChart').getContext('2d');
+            new Chart(habitsFrameworkCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cue', 'Craving', 'Response', 'Reward'],
+                    datasets: [{
+                        data: [25, 25, 25, 25],
+                        backgroundColor: [
+                            '#7c3aed',
+                            '#a855f7',
+                            '#c084fc',
+                            '#e9d5ff'
+                        ],
+                        borderColor: '#0f0f1e',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#f5f5f5',
+                                padding: 20
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'The 4 Steps of Habit Formation',
+                            color: '#f5f5f5',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Fade-in animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(15, 15, 30, 0.98)';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+                } else {
+                    navbar.style.background = 'rgba(15, 15, 30, 0.95)';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+        });
+
+        // Tab switching function
+        function switchTab(event, tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Toggle habit type function
+        function toggleHabitType() {
+            const toggle = document.getElementById('habitToggle');
+            const habitExample = document.getElementById('habitExample');
+            
+            toggle.classList.toggle('active');
+            
+            if (toggle.classList.contains('active')) {
+                habitExample.innerHTML = `
+                    <div class="card">
+                        <h4 class="card-title">Example: Exercise</h4>
+                        <p><strong>Outcome-Based:</strong> "I want to lose 20 pounds."</p>
+                        <p><strong>Identity-Based:</strong> "I am a healthy person who exercises regularly."</p>
+                        <p>When you focus on becoming a healthy person rather than just losing weight, you're more likely to develop sustainable exercise and eating habits.</p>
+                    </div>
+                `;
+            } else {
+                habitExample.innerHTML = `
+                    <div class="card">
+                        <h4 class="card-title">Example: Reading</h4>
+                        <p><strong>Outcome-Based:</strong> "I want to read 20 books this year."</p>
+                        <p><strong>Identity-Based:</strong> "I am a reader."</p>
+                        <p>When you focus on becoming a reader rather than reading a specific number of books, you're more likely to develop a sustainable reading habit.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Show lesson detail function
+        function showLessonDetail(lessonNumber) {
+            const lessons = [
+                {
+                    title: "Small Habits Lead to Big Changes",
+                    content: "Making tiny improvements consistently, even just 1% better each day, compounds over time to create remarkable results. Conversely, small negative habits can also compound and lead to significant setbacks. Success is more about the trajectory of your habits than immediate results."
+                },
+                {
+                    title: "Focus on Systems, Not Just Goals",
+                    content: "Goals set the direction, but systems (the daily processes and habits) are what lead to lasting progress. Relying solely on goals can limit happiness and motivation, as you postpone satisfaction until the goal is reached. Building effective systems ensures continuous improvement and sustainable success."
+                },
+                {
+                    title: "Habits Shape Your Identity",
+                    content: "True behavior change comes from identity change — becoming the type of person who embodies the habits you want. Every action you take is a 'vote' for the person you want to become. Shifting your self-image and beliefs about who you are is more powerful than focusing only on outcomes."
+                },
+                {
+                    title: "Patience and Persistence Are Essential",
+                    content: "Habit change is often slow and invisible at first, requiring persistence through a 'plateau of latent potential.' Breakthroughs come after consistent effort, even when progress seems minimal. Understanding this helps you stay motivated and avoid giving up prematurely."
+                },
+                {
+                    title: "Design Your Environment and Habits Thoughtfully",
+                    content: "Habits are a double-edged sword; they can build you up or cut you down. Understanding how habits work allows you to design your environment and routines to support positive habits and reduce negative ones. Make good habits easy and bad habits difficult."
+                },
+                {
+                    title: "Identity-Based Habits Create Lasting Change",
+                    content: "Instead of saying 'I want to lose weight,' think 'I am a healthy person.' This identity shift makes it easier to maintain habits because they align with your self-image. When a habit becomes part of your identity, you'll be more motivated to maintain it."
+                },
+                {
+                    title: "Small Changes Can Redirect Your Life",
+                    content: "Like a slight change in an airplane's course leading to a very different destination, small habit changes can significantly alter your life path over time. The British cycling team's tiny improvements in many areas led to unprecedented success, including multiple Tour de France wins and Olympic medals."
+                }
+            ];
+            
+            const lesson = lessons[lessonNumber - 1];
+            
+            // Create modal
+            const modal = document.createElement('div');
+            modal.style.position = 'fixed';
+            modal.style.top = '0';
+            modal.style.left = '0';
+            modal.style.width = '100%';
+            modal.style.height = '100%';
+            modal.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.zIndex = '2000';
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.backgroundColor = 'var(--bg-secondary)';
+            modalContent.style.padding = '2rem';
+            modalContent.style.borderRadius = '15px';
+            modalContent.style.maxWidth = '600px';
+            modalContent.style.width = '90%';
+            modalContent.style.maxHeight = '80vh';
+            modalContent.style.overflowY = 'auto';
+            modalContent.style.border = '1px solid var(--card-border)';
+            
+            modalContent.innerHTML = `
+                <h2 style="color: var(--accent-primary); margin-bottom: 1rem;">${lesson.title}</h2>
+                <p style="color: var(--text-secondary); line-height: 1.6;">${lesson.content}</p>
+                <button style="margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: var(--accent-primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;" onclick="this.parentElement.parentElement.remove()">Close</button>
+            `;
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
